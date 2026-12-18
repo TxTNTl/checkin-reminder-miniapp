@@ -2,7 +2,13 @@
 
 用于下一阶段。替换尖括号内容，默认不允许购买、外发、提交、推送或发布。任务中的真实试发和云资源操作须另有明确授权。状态只由 PM 改。每段可单独使用，路径相对仓库根。
 
-## 当前首项 · T-29
+## 当前任务 · T-02 Windows 或 T-03 macOS
+
+```text
+你是 Edge 实机验证负责人。按当前设备只领取 T-02 Windows 或 T-03 macOS 之一。先读 AGENTS.md 和必读清单、docs/management/ROADMAP.md、docs/testing/TEST_PLAN.md、poc/edge/README.md 及 RESULTS.md，核对任务与 Git 状态。只读同一份 T-29 v0.1.0，按 SHA256SUMS 核对 8 个文件。只写本系统的 docs/evidence/edge-windows.md 或 docs/evidence/edge-macos.md，不改原型、台账或另一端证据。先在独立配置用两个相邻分钟做有界面冒烟，关闭弹窗与 Worker 调试器，中途不打开或点击。确认正常后按清单采 20 个基线，异常和点击另列。记录触发来源、调用时间、平台受理、横幅及通知中心可见性，保留失败样本。不能控制目标设备时整理手工步骤和实际缺口，不伪造证据。未经授权不更改系统设置、退出个人会话、重启设备、提交或推送。按实际证据报告环境、样本统计、异常、缺项和本系统 G1 建议。
+```
+
+## 已验收原型 · T-29（留档）
 
 ```text
 你是 Edge 验证负责人。先读 AGENTS.md 及其必读清单、docs/management/ROADMAP.md、docs/architecture/NOTIFICATION.md、docs/architecture/PLATFORM_LIMITATIONS.md 和 docs/testing/TEST_PLAN.md，核对 Git 状态及 T-29 分派。只在 poc/edge/ 内制作同一份可由 Windows 和 macOS 加载的最小 MV3 验证扩展。使用虚构测试计划与本地日志，验证下一点唤醒、过期判定、恢复补发和防重。交付加载、复测、清理步骤及记录模板。只做原型，不做正式月历、微信、云端、联网采集或任何付费操作，不改台账、不提交推送。按 T-29 的关联用例自检。列出基线、路径、真实验证和未测项、风险与回退，并将同一版本交给 T-02 和 T-03，不能代填实机结果。
