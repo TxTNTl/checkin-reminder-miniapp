@@ -2,7 +2,7 @@
 
 仓库名为 checkin-reminder-miniapp。首版供本人和少量朋友独立使用，新增服务费用必须为 0 元。目标是在一张月历里安排不同工作日，让每个时间点都按北京时间提醒。只提醒，不执行打卡。
 
-**当前为 Phase 1 技术验证。** [T-29 调度实验 v0.1.0](poc/edge/README.md) 已完成原型评审。正式排班功能尚未开发，双系统有界面实测待执行，G1 未放行。以下为产品目标。
+**当前为 Phase 1 技术验证。** [T-29 调度实验 v0.1.0](poc/edge/README.md) 已完成原型评审。正式排班功能尚未开发，双系统均已观察到相邻分钟提醒，仍在采样，G1 未放行。以下为产品目标。
 
 ## 产品与技术方向
 
@@ -25,4 +25,6 @@
 
 ## 下一阶段从哪里开始
 
-下一步按[实测提示词](docs/agents/PROMPTS.md)并行执行 Windows T-02 和 macOS T-03。两台电脑使用[同一份扩展](poc/edge/extension/)，按[实验清单](poc/edge/RESULTS.md)分别记录，依[路线图](docs/management/ROADMAP.md)判断 G1。原型可本地加载，正式应用尚无构建或运行命令。
+[醒目弹窗 v0.2.2 原型及专项测试已签收](docs/management/ROADMAP.md#def-3405)，DEF-3401～3405 已关闭。下一步按[交接提示词](docs/agents/PROMPTS.md#phase1-next)准备本地版本归档，分别核对 Windows 和 macOS 的[调度样本缺口](docs/management/ROADMAP.md#g1-sampling)。
+
+T-02 和 T-03 仍用[同一份调度原型](poc/edge/extension/)分别记录，四项恢复实测暂缓。交互实验不计入 [G1](docs/management/ROADMAP.md)。正式应用尚无构建或运行命令。

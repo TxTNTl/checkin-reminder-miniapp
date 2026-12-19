@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "打卡提醒助手 · 提醒方式实验",
+  "version": "0.2.2",
+  "description": "T-33 · 仅使用本机虚构时间点，验证北京时间调度、恢复与通知。",
+  "icons": { "128": "clock.png" },
+  "permissions": ["alarms", "notifications", "storage"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "查看本次提醒实验" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

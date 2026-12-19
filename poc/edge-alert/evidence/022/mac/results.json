@@ -1,0 +1,857 @@
+{
+  "edge": "159.0.4402.55",
+  "name": "mac",
+  "cases": [
+    {
+      "id": "1-rendered-drop",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 0,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ]
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          false,
+          "waiting"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 2
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "1-rendered-write",
+      "silent": true,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 0,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ],
+          "reply": "injected rendered"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:27",
+        "created",
+        true,
+        "off",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          false,
+          "off"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 0
+      },
+      "end": [
+        "unverified",
+        "native",
+        "native"
+      ]
+    },
+    {
+      "id": "1-rendered-lost",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 0,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ],
+          "reply": {
+            "changed": true,
+            "play": [
+              "checkin-2026-12-18T19:27"
+            ]
+          }
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 2
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "1-sound-drop",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:27",
+          "result": "played",
+          "times": [
+            "19:27"
+          ]
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "1-sound-write",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:27",
+          "result": "played",
+          "times": [
+            "19:27"
+          ],
+          "reply": "injected sound"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:27",
+        "created",
+        true,
+        "played",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "native",
+        "native",
+        "native"
+      ]
+    },
+    {
+      "id": "1-sound-lost",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:27",
+          "result": "played",
+          "times": [
+            "19:27"
+          ],
+          "reply": {
+            "changed": true
+          }
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "2-rendered-drop",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:28",
+          "times": [
+            "19:27",
+            "19:28"
+          ]
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          false,
+          "waiting"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 2
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "2-rendered-write",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:28",
+          "times": [
+            "19:27",
+            "19:28"
+          ],
+          "reply": "injected rendered"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:28",
+        "merged",
+        true,
+        "attempted",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          false,
+          "waiting"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 2
+      },
+      "end": [
+        "native",
+        "unverified",
+        "native"
+      ]
+    },
+    {
+      "id": "2-rendered-lost",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:28",
+          "times": [
+            "19:27",
+            "19:28"
+          ],
+          "reply": {
+            "changed": true,
+            "play": [
+              "checkin-2026-12-18T19:28"
+            ]
+          }
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 2
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "2-sound-drop",
+      "silent": false,
+      "blocked": true,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "播放受限，声音回执未知",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:28",
+          "result": "blocked",
+          "times": [
+            "19:27",
+            "19:28"
+          ]
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "blocked"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "2-sound-write",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:28",
+          "result": "played",
+          "times": [
+            "19:27",
+            "19:28"
+          ],
+          "reply": "injected sound"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:28",
+        "merged",
+        true,
+        "played",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "native",
+        "native",
+        "native"
+      ]
+    },
+    {
+      "id": "2-sound-lost",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:28",
+          "result": "played",
+          "times": [
+            "19:27",
+            "19:28"
+          ],
+          "reply": {
+            "changed": true
+          }
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:27",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:28",
+          "merged",
+          true,
+          "played"
+        ]
+      ],
+      "next": "checkin-2026-12-18T20:03",
+      "third": {
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "plays": 3
+      },
+      "end": [
+        "confirmed",
+        "confirmed",
+        "confirmed"
+      ]
+    },
+    {
+      "id": "confirm-drop",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "请核对当前提醒，再次确认",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "confirm",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ]
+        },
+        "read": 1,
+        "reachable": true
+      }
+    },
+    {
+      "id": "confirm-write",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "请核对当前提醒，再次确认",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "confirm",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ],
+          "reply": "injected confirm"
+        },
+        "read": 1,
+        "reachable": true
+      }
+    },
+    {
+      "id": "confirm-lost",
+      "review": "lost"
+    },
+    {
+      "id": "confirm-readFail",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27"
+        ],
+        "notice": "确认结果未知，请重试或按 Esc 关闭",
+        "enabled": true,
+        "plays": 1,
+        "hit": {
+          "stage": "confirm",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ]
+        },
+        "read": 1,
+        "reachable": true
+      }
+    },
+    {
+      "id": "confirm-hold",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "请核对当前提醒，再次确认",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "confirm",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ],
+          "reply": {
+            "stale": true
+          }
+        },
+        "read": 1,
+        "reachable": true
+      }
+    },
+    {
+      "id": "confirm-lostReadFail",
+      "review": "lostReadFail"
+    },
+    {
+      "id": "rendered-timeout-then-reply",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:27",
+          "times": [
+            "19:27"
+          ],
+          "reply": {
+            "changed": true,
+            "play": [
+              "checkin-2026-12-18T19:27"
+            ]
+          }
+        },
+        "read": 0,
+        "reachable": true
+      }
+    },
+    {
+      "id": "sound-timeout-then-reply",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28",
+          "19:29"
+        ],
+        "notice": "声音回执未知，不会重播",
+        "enabled": true,
+        "plays": 3,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:27",
+          "result": "played",
+          "times": [
+            "19:27"
+          ],
+          "reply": {
+            "changed": true
+          }
+        },
+        "read": 0,
+        "reachable": true
+      }
+    },
+    {
+      "id": "reload-no-retry",
+      "ui": {
+        "state": "ready",
+        "times": [
+          "19:27",
+          "19:28"
+        ],
+        "notice": "渲染回执未知，未播放提示音",
+        "enabled": true,
+        "plays": 1,
+        "read": 0,
+        "reachable": true
+      }
+    },
+    {
+      "id": "real-first",
+      "original": {
+        "left": 645,
+        "top": 360,
+        "width": 420,
+        "height": 356
+      },
+      "preview": {
+        "left": 1077,
+        "top": 360,
+        "width": 420,
+        "height": 356
+      },
+      "readable": true
+    },
+    {
+      "id": "preview-first",
+      "original": {
+        "left": 645,
+        "top": 360,
+        "width": 420,
+        "height": 356
+      },
+      "preview": {
+        "left": 1077,
+        "top": 360,
+        "width": 420,
+        "height": 356
+      },
+      "readable": true
+    }
+  ],
+  "errors": [],
+  "version": "0.2.2",
+  "area": [
+    1710,
+    995
+  ],
+  "pass": true
+}

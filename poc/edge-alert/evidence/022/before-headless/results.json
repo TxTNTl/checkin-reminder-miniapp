@@ -1,0 +1,134 @@
+{
+  "edge": "159.0.4402.55",
+  "name": "headless",
+  "cases": [
+    {
+      "id": "2-sound-write",
+      "silent": false,
+      "blocked": false,
+      "ui": {
+        "state": "error",
+        "times": [],
+        "notice": "",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:20",
+          "result": "played",
+          "times": [
+            "19:19",
+            "19:20"
+          ],
+          "reply": "injected sound"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:20",
+        "merged",
+        true,
+        "played",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:19",
+          "created",
+          true,
+          "played"
+        ],
+        [
+          "checkin-2026-12-18T19:20",
+          "merged",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T19:55"
+    },
+    {
+      "id": "1-rendered-write",
+      "silent": true,
+      "blocked": false,
+      "ui": {
+        "state": "error",
+        "times": [],
+        "notice": "",
+        "enabled": true,
+        "plays": 0,
+        "hit": {
+          "stage": "rendered",
+          "key": "checkin-2026-12-18T19:19",
+          "times": [
+            "19:19"
+          ],
+          "reply": "injected rendered"
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "reject": [
+        "checkin-2026-12-18T19:19",
+        "created",
+        true,
+        "off",
+        false
+      ],
+      "disk": [
+        [
+          "checkin-2026-12-18T19:19",
+          "created",
+          false,
+          "off"
+        ]
+      ],
+      "next": "checkin-2026-12-18T19:55"
+    },
+    {
+      "id": "2-sound-drop",
+      "silent": false,
+      "blocked": true,
+      "ui": {
+        "state": "error",
+        "times": [],
+        "notice": "浏览器限制了自动播放",
+        "enabled": true,
+        "plays": 2,
+        "hit": {
+          "stage": "sound",
+          "key": "checkin-2026-12-18T19:20",
+          "result": "blocked",
+          "times": [
+            "19:19",
+            "19:20"
+          ]
+        },
+        "read": 0,
+        "reachable": true
+      },
+      "disk": [
+        [
+          "checkin-2026-12-18T19:19",
+          "created",
+          true,
+          "blocked"
+        ],
+        [
+          "checkin-2026-12-18T19:20",
+          "merged",
+          true,
+          "attempted"
+        ]
+      ],
+      "next": "checkin-2026-12-18T19:55"
+    }
+  ],
+  "errors": [],
+  "version": "0.2.1",
+  "area": [
+    1366,
+    768
+  ]
+}

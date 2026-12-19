@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打卡提醒助手 · 提醒方式实验</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <img src="clock.png" width="36" height="36" alt="">
+    <div><h1>提醒方式实验</h1><small id="version"></small></div>
+    <button id="inspect">刷新并复核</button>
+  </header>
+  <main>
+    <fieldset id="methods" disabled>
+      <legend>打卡提醒方式</legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="system" checked>系统通知<small>使用系统横幅</small></label>
+        <label><input type="radio" name="mode" value="popup">醒目弹窗<small>手动关闭，可合并</small></label>
+      </div>
+      <div class="row sound"><label><input type="checkbox" id="sound" checked>弹窗提示音</label>
+        <button id="preview">测试提醒效果</button>
+      </div>
+      <small>缺失检查始终使用系统通知</small>
+    </fieldset>
+    <output role="status" id="message"></output>
+    <section class="status" aria-label="调度状态">
+      <div>北京时间 <strong id="now">读取中</strong></div>
+      <div>系统通知权限 <strong id="permission">待检查</strong></div>
+      <div>下次唤醒 <strong id="alarm">待检查</strong></div>
+      <p id="warning"></p>
+    </section>
+    <p>仅用虚构时间。Edge 需运行，打开或刷新会补查。</p>
+    <form id="plan">
+      <label for="kind">实验类型</label>
+      <select id="kind">
+        <option value="checkin">打卡点 · 同日 10 分钟内有效</option>
+        <option value="missing">虚构缺失检查 · 20:00 至当日结束</option>
+      </select>
+      <label for="date">北京日期与时间（UTC+8）</label>
+      <div class="inputs">
+        <input id="date" type="date" required>
+        <input id="time" type="time" step="60" aria-label="北京时分" required>
+        <button class="primary" type="submit">添加计划</button>
+      </div>
+    </form>
+    <p role="alert" id="issues"></p>
+    <div class="row"><h2 id="count">实验记录</h2><button id="clear">清除本轮数据</button></div>
+    <small id="run"></small>
+    <div id="events"></div>
+    <details id="history"><summary>唤醒与闹钟记录（最近 48 次）</summary><div id="wakes"></div></details>
+  </main>
+</body>
+</html>

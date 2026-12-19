@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打卡提醒助手</title>
+  <link rel="stylesheet" href="alert.css">
+  <script src="alert.js" type="module"></script>
+</head>
+<body data-state="waiting">
+  <header><img src="clock.png" width="19" height="19" alt="">打卡提醒助手
+    <strong id="badge" hidden>测试预览</strong>
+  </header>
+  <div id="status" role="status">
+    <strong id="statusTitle">正在确认提醒信息…</strong>
+    <p id="statusHint"></p>
+  </div>
+  <main>
+    <img src="bell.svg" class="bell" width="54" height="54" alt="">
+    <h1>该打卡了！</h1>
+    <section id="points" aria-live="polite" aria-label="计划时间"></section>
+    <p id="zone">北京时间</p>
+    <p id="hint">请及时完成考勤打卡</p>
+    <p id="notice" role="status"></p>
+  </main>
+  <footer><button id="ack" type="button" disabled>知道了</button></footer>
+</body>
+</html>

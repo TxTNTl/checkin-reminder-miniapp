@@ -49,11 +49,13 @@
 |---|---|---|---|
 | zone | string | 必填，Asia/Shanghai | 只读常量 |
 | checkinEnabled | boolean | 必填，true | 打卡计划开关，不能代表系统权限 |
+| checkinMode | enum | 必填，system | Edge 本地 system / popup，旧数据或非法值回退 system |
+| popupSound | boolean | 必填，true | 仅控制弹窗提示音，播放受限不影响视觉展示 |
 | missingEnabled | boolean | 必填，true | 缺失检查开关 |
 | missingAt | TimeKey | 必填，20:00 | MVP 固定，只读 |
 | cloudEnabled | boolean | 必填，false | 微信用户意愿，Edge 恒 false，实际生效看云回执 |
 
-示例 `{"zone":"Asia/Shanghai","checkinEnabled":true,"missingEnabled":true,"missingAt":"20:00","cloudEnabled":false}`。
+示例 `{"zone":"Asia/Shanghai","checkinEnabled":true,"checkinMode":"system","popupSound":true,"missingEnabled":true,"missingAt":"20:00","cloudEnabled":false}`。
 
 ## NotificationRecord · 执行与防重
 

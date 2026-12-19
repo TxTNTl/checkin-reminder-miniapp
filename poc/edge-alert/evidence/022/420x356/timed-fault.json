@@ -1,0 +1,45 @@
+{
+  "events": [
+    {
+      "key": "checkin-2026-12-18T19:35",
+      "source": "alarm",
+      "callbackMs": 5,
+      "calledMs": 11,
+      "renderedMs": 121,
+      "state": "created",
+      "sound": "played"
+    },
+    {
+      "key": "checkin-2026-12-18T19:36",
+      "source": "alarm",
+      "callbackMs": 2,
+      "calledMs": 9,
+      "renderedMs": 17,
+      "state": "merged",
+      "sound": "attempted"
+    },
+    {
+      "key": "checkin-2026-12-18T20:05",
+      "callbackMs": null,
+      "calledMs": null,
+      "renderedMs": null,
+      "state": "pending"
+    }
+  ],
+  "next": [
+    1797595500000
+  ],
+  "notifications": {},
+  "text": "打卡提醒助手\n该打卡了！\n19:35\n计划时间\n19:36\n计划时间\n\n2 条待确认 · 北京时间\n\n请及时完成考勤打卡 · 确认将关闭全部提醒\n\n声音回执未知，不会重播\n\n知道了",
+  "refused": true,
+  "confirmed": [
+    true,
+    true,
+    false
+  ],
+  "area": [
+    420,
+    356
+  ],
+  "previewClosed": true
+}

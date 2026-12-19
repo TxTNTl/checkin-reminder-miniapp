@@ -1,0 +1,35 @@
+{
+  "edge": "159.0.4402.55",
+  "name": "800x600",
+  "cases": [
+    {
+      "id": "real-first",
+      "original": {
+        "left": 190,
+        "top": 122,
+        "width": 420,
+        "height": 356
+      },
+      "notice": "屏幕空间不足，请先处理打卡提醒再预览。",
+      "readable": true
+    },
+    {
+      "id": "preview-first",
+      "original": {
+        "left": 190,
+        "top": 122,
+        "width": 420,
+        "height": 356
+      },
+      "preview": "closed",
+      "readable": true
+    }
+  ],
+  "errors": [],
+  "version": "0.2.2",
+  "area": [
+    800,
+    600
+  ],
+  "pass": true
+}

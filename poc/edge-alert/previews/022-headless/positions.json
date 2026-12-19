@@ -1,0 +1,21 @@
+{
+  "version": "0.2.2",
+  "area": [
+    0,
+    0,
+    1366,
+    768
+  ],
+  "business": {
+    "left": 473,
+    "top": 206,
+    "width": 420,
+    "height": 356
+  },
+  "preview": {
+    "left": 905,
+    "top": 206,
+    "width": 420,
+    "height": 356
+  }
+}

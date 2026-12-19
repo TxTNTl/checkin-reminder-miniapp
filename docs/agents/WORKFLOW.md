@@ -7,7 +7,7 @@
 | PM／集成 | 根 Markdown、docs/product、design、management、agents | 维护范围、锁、状态、放行、冲突裁决和对外口径，指定非作者复核 |
 | 核心／架构 | docs/architecture、packages/core、经授权的构建与锁文件 | 冻结端口、字段、时间与金样，先通知平台再演进 |
 | 微信 | apps/miniprogram、poc/wechat、微信资格证据 | 独立完成资格、原生视图、授权与提交，依赖云回执契约 |
-| Edge | apps/edge、poc/edge、Windows 验证记录 | Worker、权限、系统行为和本地存储，依赖核心契约 |
+| Edge | apps/edge、poc/edge、poc/edge-alert、Windows 验证记录 | Worker、权限、系统行为和本地存储，依赖核心契约 |
 | 云端 | services/wechat、poc/cloud | 仅获准通道，负责身份隔离、定时、发送与成本 |
 | 验证／独立审查 | docs/testing、tests、poc/calendar、手机及 macOS 验证记录、QA 证据 | 跨端金样、故障注入与实机记录，不自行修改被测实现 |
 

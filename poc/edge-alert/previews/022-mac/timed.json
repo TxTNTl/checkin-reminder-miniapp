@@ -1,0 +1,22 @@
+[
+  {
+    "key": "checkin-2026-12-18T19:29",
+    "source": "alarm",
+    "state": "created",
+    "callbackMs": 4,
+    "calledMs": 15,
+    "renderedMs": 115,
+    "confirmMs": 63000,
+    "sound": "played"
+  },
+  {
+    "key": "checkin-2026-12-18T19:30",
+    "source": "alarm",
+    "state": "merged",
+    "callbackMs": 4,
+    "calledMs": 7,
+    "renderedMs": 12,
+    "confirmMs": 3000,
+    "sound": "played"
+  }
+]
