@@ -1,0 +1,18 @@
+{
+  "name": "checkin-reminder",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/core", "apps/edge"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/edge --noEmit",
+    "build:core": "npm run build -w @checkin/core",
+    "build:edge": "npm run build -w @checkin/edge",
+    "build": "npm run build:core && npm run build:edge",
+    "test:types": "node --test packages/core/contracts/tests/types.test.mjs",
+    "check:build": "node --test scripts/check-build.mjs",
+    "test": "npm run test:types && npm run build && npm run check:build"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

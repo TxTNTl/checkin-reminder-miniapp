@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["packages/core/contracts/*.ts", "packages/core/contracts/tests/*.ts"]
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "打卡提醒助手 · 工程验证",
+  "version": "0.0.1",
+  "action": { "default_popup": "index.html" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}

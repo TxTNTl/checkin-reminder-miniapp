@@ -1,0 +1,7 @@
+{
+  "name": "@checkin/edge",
+  "private": true,
+  "type": "module",
+  "devDependencies": { "@checkin/core": "1.0.0" },
+  "scripts": { "build": "tsc -p tsconfig.json && node ../../scripts/build-edge.mjs" }
+}
