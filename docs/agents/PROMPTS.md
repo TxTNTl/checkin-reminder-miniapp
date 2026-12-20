@@ -2,39 +2,84 @@
 
 用于下一阶段。替换尖括号内容，默认不允许购买、外发、提交、推送或发布。任务中的真实试发和云资源操作须另有明确授权。状态只由 PM 改。每段可单独使用，路径相对仓库根。
 
-<a id="phase1-next"></a>
-## 当前优先 · 原型归档和清醒基线
+<a id="phase2"></a>
+## 当前优先 · Phase 2 工程与规则
 
-[PM 签收](../management/ROADMAP.md#def-3405)后，先核对本地归档。仅当用户愿意授权本地提交时发送第一段。Windows 和 macOS 的采样可分别准备，两端使用同一份 T-29。归档与证据写入错开。结束后由 PM 按[采样计划](../management/ROADMAP.md#g1-sampling)评审。
+按 [ADR-25](../management/DECISIONS.md#core-batch) 与[台账](../management/TASKS.md)分派。只需把下面的开发提示词交给原 T-07 负责人。交付后由未参与实现的 PM 一次复验，无需为三个模块分别开启会话。
 
-### 1. Git Agent · 仅本地归档
+<a id="core-batch"></a>
+<a id="t08"></a>
+<a id="t09-t10"></a>
+### T-08～10 · 连续开发与一次交付
+
+[工程验收及缺陷处理](../management/reviews/T07.md)和[冻结版本](../management/reviews/T06_FREEZE.md)是本批输入。以下是本批唯一可写范围，按需使用。原有未提交内容须保留。
+
+| 范围 | 用途 |
+|---|---|
+| `packages/core/calendar/date/`、`packages/core/calendar/roster/`、`packages/core/reminders/` | 三个纯规则模块和各自测试。T-09、10 可共同依赖 T-08 和契约，禁止相互依赖实现 |
+| `packages/core/tests/`、`packages/core/index.ts` | 跨模块固定时钟测试、必要的统一导出，不修改契约目录的导出 |
+| 根 `package.json` 的 scripts、根 `tsconfig.json`、`packages/core/package.json` 的 scripts 与 exports、`packages/core/tsconfig.json`、可选 `packages/core/tsconfig.build.json` | 根检查覆盖新模块，生成可执行 JS 和声明，保持原类型入口及严格选项 |
+| `scripts/check-build.mjs`、可选 `scripts/test-core.mjs`、`scripts/build-core.mjs` | 更新固定四声明的旧假设，校验实际产物，无平台依赖、无测试夹带。只写忽略的 dist 下自有产物，保留 Edge 检查和其他证据 |
+| `packages/core/contracts/tests/` 内 `valid.ts`、`invalid.ts`、`types.test.mjs` | 仅修 DEF-0701。禁止放宽旧断言或改变契约类型 |
 
 ```text
-你是 Git 归档负责人。我授权你在当前 codex/t-33-edge-alert 分支为本次已签收成果创建本地提交，不授权推送、合并、打标签或发布。读 AGENTS.md、任务台账、路线图的 PM 签收和 G1 章节。检查分支、HEAD、Git 状态、已有暂存和未跟踪文件。核对 2adb5bc 之后是否已有相同归档，不重复提交，不替他人提交无关变更。
+你是原 T-07 Core 工程负责人。请按 ADR-25 和 docs/agents/PROMPTS.md 的 core-batch 授权表实际完成 T-08、T-09、T-10。沿用当前工作树，先看 Git、AGENTS.md 必读清单、架构三份原稿、测试计划、T06_FREEZE.md 和 T07.md。首次开工校验 docs/management/reviews/T07_INPUTS.sha256，续作时区分本批合法差异。仅在授权表内写入。未提交文件也是基线，不从旧 HEAD 重建。
 
-逐项审查 T-33～35 的 poc/edge-alert/ 原型和测试、必要的脱敏截图与证据、docs/evidence/、docs/management/reviews/t33-022/ 及本次配套的 README、AGENTS 和 docs 内改动。确认来源、敏感信息、个人路径、体积、相对链接、清单覆盖和脚本指纹。排除 .DS_Store、个人浏览器数据、临时目录、原始压缩包及无关文件。保留只读 poc/edge/ 原样。不要全量暂存、清理、重置、切分支或覆盖已有修改。若存在不明暂存或归属冲突，先报告。
+1. 让根类型检查、构建、npm test 真正覆盖可执行纯规则。保留已有契约正反例和 Edge 独立构建。修 DEF-0701，验证原变异会让测试失败，恢复后通过。
+2. T-08 按 R1、R3、R5 实现显式时钟、日期时间严格校验、北京日与毫秒互转、加日、周一首列月格及五日窗口。TC-06、16、22、23 含跨月年、闰年与 2100、北京午夜。在上海、洛杉矶、东京分别运行，结果一致且类型检查通过即继续，无需等待 PM。
+3. T-09 按 R2～4 做默认班次、增改删、时间排序去重、循环与清空、只读历史、影响日期、起点差异和 Plan 投影。按 T07.md 处理 DEF-0704。覆盖 TC-01～07、10～11 的核心部分，不做界面和 P1 撤销。
+4. T-10 只依赖契约、日期和显式输入。按通知协议实现事件键、候选、排除原因、复核及两个下一时刻。覆盖 TC-08～16、22～24、27、39 的纯规则。验证 ADR-22 相等毫秒、600000 与 600001 ms、北京跨日、D+1～5 任一缺口及无缺口、双提醒同分钟、无效投影和已占键。
+5. 用虚构排班联测改班 → Plan → 到期计算 → 模拟占键 → 再计算，证明不重复且下一点保留。在隔离副本验证安装、类型检查、独立构建和 npm test。交一次简报，按任务列改动、命令、结果、未测、风险和回退，申请 IN_REVIEW。某项受阻时继续无冲突部分。
 
-按明确路径暂存，核查暂存差异、git diff --cached --check、两版运行文件校验及三时区 Node 回归。仅在结果符合签收记录时本地提交。提交说明体现提醒方式实验、测试修复和 G1 未放行。报告分支、提交哈希、纳入与排除范围、验证结果和剩余工作区状态。不改台账。
+不改契约源文件、依赖、锁文件、Edge、原型、公共文档和台账。不接存储、真实通知、微信或云，不开始 T-11，不做暂缓实测，不提交、推送、发布或自行签收。
 ```
 
-<a id="awake"></a>
-### 2. T-02 Windows 或 T-03 macOS · 各自设备分别发送
+<a id="core-review"></a>
+### 交付后 · 非作者 PM 集中复验
 
 ```text
-你是 Edge 调度验证负责人。只执行当前实际设备对应的一项，Windows 为 T-02，macOS 为 T-03。读 AGENTS.md 及必读清单、docs/management/ROADMAP.md、docs/testing/TEST_PLAN.md、poc/edge/README.md 和 RESULTS.md。查分支和工作区。只追加本系统的 docs/evidence/edge-windows.md 或 docs/evidence/edge-macos.md，保留历史，不改代码、台账或另一系统记录。若只有测试包，返回同格式结果给 PM。
+核心已交付，请按 ADR-25 直接复验当前工作树中的 T-08～10。读取 AGENTS.md、任务台账、T07.md 和 core-batch 授权表。比对 T07_INPUTS.sha256、Git 差异与新增文件，确认范围和冻结契约。在隔离副本复跑干净安装、严格类型检查、独立构建、根测试和三时区固定时钟联测。独立构造时间边界、历史引用、同分钟双键及重复计算反例，复核 DEF-0701、0704，不以作者报告代替实测。逐项裁决，按 PM 权限同步状态和路线，只退受影响项。区分模拟与平台实测，ADR-19、20、21 保持，G1 不放行。不要修改业务实现、启动 T-11 或执行 Git 提交、推送、发布。简报可用成果、阻塞项及唯一下一步。
+```
 
-仅使用 T-29 v0.1.0 的 8 个运行文件。核对 SHA256SUMS 文件自身 SHA-256 为 61ef9a26784d05f44fe07d1be6c58b1a501e1e6e1707b5b70c5831948c81e174，再逐项验证。v0.2.2 的弹窗验收已完成，不重测、不混用。先查本系统已有 15:48、15:49 两条观察，能补齐证据就复用，不能推断为零延迟或自动触发。
+<a id="t07"></a>
+<a id="t07-review"></a>
+### T-07 工程初始化与独立审查（已签收）
 
-在获准的独立测试配置中使用虚构打卡点。先核实能实际操作对应设备及本机通知权限，条件不足仅给出手工操作与记录表，不能用无头、模拟或另一系统代填。保持清醒、Edge 运行、通知允许、无专注模式。各系统独立累计至少 20 个分散到期样本，可分四组，每组五点，含相邻分钟和有证据的 Worker 冷启。关实验页与调试器，采样期间不要点通知、刷新或人工唤醒。组后再读日志。不得清账、调整系统策略、关个人会话、重启或休眠设备。ADR-19 四项仍暂缓。
+[签收结论及证据](../management/reviews/T07.md)。下表只记录 T-07 原授权范围，写锁已释放。
 
-记录环境、计划、来源、Worker、回调、调用、平台受理、横幅及通知中心可见情况。调用延迟按调用时间减计划时间计算。保留全部失败及排除原因。统计中位、最大、60 秒内调用、提前、重复、漏调用与未知。逐项给证据、剩余缺口和本端建议。未获授权不提交、推送或发布，不自行放行 G1。
+| 可写范围 | 用途及边界 |
+|---|---|
+| 根 package.json、package-lock.json、tsconfig.json、tsconfig.base.json、.gitignore | 最小工作区与检查脚本。忽略项限依赖、构建与编译缓存。禁止改个人全局配置 |
+| packages/core/package.json、packages/core/tsconfig.json、packages/core/contracts/ | 冻结后的纯类型、版本声明、导出及最小类型检查样例。不得实现日期、排班、调度或文件迁移逻辑 |
+| apps/edge/package.json、apps/edge/tsconfig.json、apps/edge/manifest.json、apps/edge/entry/ | 最小 MV3 清单、空白扩展页及无副作用 Worker 加载入口，验证共享类型消费。禁止申请业务权限、实际调度和界面功能。交付后 manifest 归还 Edge |
+| scripts/build-edge.mjs、scripts/check-build.mjs | 仅在现有工具不足时用作本地打包和产物检查。产物仅放忽略的 dist/，不纳入源码 |
+
+<a id="t06-repair"></a>
+<a id="t06-recheck"></a>
+<a id="t06-pm"></a>
+<a id="t06"></a>
+<a id="t06-review"></a>
+### T-06 原始任务与首轮审查（已执行，勿重发）
+
+[首轮退修](../management/reviews/T06_DRAFT1.md)及第二轮复验均已结束。当前以[冻结记录](../management/reviews/T06_FREEZE.md)为准，原提示词停止使用。
+
+<a id="phase1-next"></a>
+<a id="awake"></a>
+## 平台补证 · 当前暂缓，仅在恢复相应项目后使用
+
+本地归档已完成，勿重复提交。[PM 已核定的证据和缺口](../management/ROADMAP.md#g1-sampling)按系统保留。
+
+```text
+你是获分派的平台验证负责人。先检查 Git、AGENTS.md 及必读文档、路线图、测试计划、poc/edge/README.md 和 RESULTS.md。确认 PM 已恢复相应项目。仅追加本人负责的 docs/evidence/edge-windows.md 或 docs/evidence/edge-macos.md。只读 T-29 v0.1.0，先核对路线图指定清单指纹及 8 个文件。不得重复已签收的交互、执行仍暂缓的恢复测试、调整系统策略、清账、改实现和台账、提交或推送。
+
+T-02 仅在获准后按测试计划补足至少 20 个真实清醒样本，含相邻点和 Worker 自然冷启。允许手工留证，关闭实验页与调试器，不主动唤醒。T-03 已接受 20 个清醒调用样本，若只补展示则在无屏幕共享的同权限环境单测横幅、通知中心及目视反馈。各自记录版本、计划、入口、Worker、回调、调用、受理、展示、异常和缺口。无证据标未知，不用模拟替代。报告适用结论和下一步，不代签 G1。
 ```
 
 <a id="g1-review"></a>
-### 3. PM · 收到采样结果后
+### PM · 恢复验证后的平台审查
 
 ```text
-你是项目 PM。读 AGENTS.md、台账、路线图、测试计划和两端原始记录。按系统、构建、触发来源逐项审查 T-02、T-03，先去重再计算真实调用延迟，保留异常。每系统至少 20 条，含相邻点及 Worker 冷启，无提前、重复、漏调用，至少 19 条在 60 秒内提交。分别核对权限、重建、退出与恢复证据。单独列 ADR-19 暂缓项，不自行恢复或豁免。区分清醒基线通过与 G1 放行。证据不足只列最小缺口及补证顺序，勿重复验收 v0.2.2。仅在至少一个系统满足 G1 后才分派 T-06 冻结契约，双系统分别裁决。更新台账和交接提示词，未经授权不改代码、不提交、不推送。
+你是 PM。核对 AGENTS.md 必读清单、Git、路线图、测试计划和两端逐条证据。分系统核验构建、触发、样本数、延迟、权限、重建及恢复，记录未测和受限。按 ADR-19～21 区分 Phase 2 开发范围、单系统 G1 和双系统支持。仅在证据充分时更新 PM 台账和后续分派，列证据、适用范围、阻塞、风险和下一步。禁止代填实测、改代码、提交或推送。
 ```
 
 ## T-35 已签收 · 历史任务
@@ -178,7 +223,7 @@ receipt-test.mjs a16513e8fa4ad201d13379235ab95205cdb02d6794679176ff45278fe9a92bf
 ## Edge
 
 ```text
-你是 Edge 扩展负责人。读 AGENTS.md 及其必读清单、docs/architecture 下全部文档、docs/design/UI_UX.md、docs/testing/TEST_PLAN.md。按 docs/management/TASKS.md 的 <任务号，T-29 后执行 T-02>，只写所分配的 Windows 证据文件或 apps/edge 子路径。使用 MV3 事件驱动与最小权限，区分进程、关窗、休眠和系统展示。禁止常驻保活、改系统策略、访问网页、改台账或声称退出后准点。按对应 TC 留下版本、时刻、偏差和重建证据，设备不足列阻塞。报告任务与需求、基线、路径、实测及未测、风险、回退、下一步与建议状态。
+你是 Edge 扩展负责人。读 AGENTS.md 及其必读清单、docs/architecture 下全部文档、docs/design/UI_UX.md、docs/testing/TEST_PLAN.md。按 docs/management/TASKS.md 的 <PM 已分派的任务号>，只写所分配的 Windows 证据文件或 apps/edge 子路径。使用 MV3 事件驱动与最小权限，区分进程、关窗、休眠和系统展示。禁止常驻保活、改系统策略、访问网页、改台账或声称退出后准点。按对应 TC 留下版本、时刻、偏差和重建证据，设备不足列阻塞。报告任务与需求、基线、路径、实测及未测、风险、回退、下一步与建议状态。
 ```
 
 ## 微信 · 后续原生端（冻结）

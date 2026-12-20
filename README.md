@@ -2,7 +2,7 @@
 
 仓库名为 checkin-reminder-miniapp。首版供本人和少量朋友独立使用，新增服务费用必须为 0 元。目标是在一张月历里安排不同工作日，让每个时间点都按北京时间提醒。只提醒，不执行打卡。
 
-**当前为 Phase 1 技术验证。** [T-29 调度实验 v0.1.0](poc/edge/README.md) 已完成原型评审。正式排班功能尚未开发，双系统均已观察到相邻分钟提醒，仍在采样，G1 未放行。以下为产品目标。
+**当前为 Phase 2 工程与规则阶段。** [本阶段范围](docs/management/ROADMAP.md#phase2)为首版契约、最小工程及共享规则。正式排班功能尚未开发。以下为产品目标。
 
 ## 产品与技术方向
 
@@ -23,8 +23,19 @@
 | [docs/agents](docs/agents/WORKFLOW.md) | 角色、分支隔离、接口变更和[可复制提示词](docs/agents/PROMPTS.md) |
 | [docs/testing](docs/testing/TEST_PLAN.md) | 需求关联用例、实机矩阵、受限与放行标准 |
 
-## 下一阶段从哪里开始
+## 现在从哪里开始
 
-[醒目弹窗 v0.2.2 原型及专项测试已签收](docs/management/ROADMAP.md#def-3405)，DEF-3401～3405 已关闭。下一步按[交接提示词](docs/agents/PROMPTS.md#phase1-next)准备本地版本归档，分别核对 Windows 和 macOS 的[调度样本缺口](docs/management/ROADMAP.md#g1-sampling)。
+[公共契约 v1.0.0](docs/management/reviews/T06_FREEZE.md) 与 [T-07 最小工程](docs/management/reviews/T07.md) 已签收。当前按[共享规则开发说明](docs/agents/PROMPTS.md#core-batch)连续交付北京日期、班次排班与提醒计算。
 
-T-02 和 T-03 仍用[同一份调度原型](poc/edge/extension/)分别记录，四项恢复实测暂缓。交互实验不计入 [G1](docs/management/ROADMAP.md)。正式应用尚无构建或运行命令。
+在仓库根目录使用 Node.js 和 npm。已验证环境为 Node 24.24.0、npm 11.6.2，使用已有缓存安装。
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+npm test
+```
+
+可分别运行 `npm run build:core` 和 `npm run build:edge`。T-07 的 `dist/core/` 只有类型声明。`dist/edge/` 可在 Edge 开发人员模式加载，只显示工程状态页，尚无月历和提醒。
+
+[醒目弹窗 v0.2.2 与专项测试](docs/management/ROADMAP.md#def-3405)已在本地归档。[调度原型 v0.1.0](poc/edge/README.md)仅通过 macOS 清醒调用基线，屏幕共享时系统抑制了横幅。Windows 基线和四项恢复实测暂缓。[平台 G1](docs/management/ROADMAP.md#g1-sampling)仍未放行。
