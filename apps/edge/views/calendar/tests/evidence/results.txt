@@ -1,0 +1,72 @@
+根回归
+ℹ pass 20
+ℹ fail 0
+ℹ pass 3
+ℹ fail 0
+ℹ pass 43
+ℹ fail 0
+ℹ pass 43
+ℹ fail 0
+ℹ pass 43
+ℹ fail 0
+
+T-13
+Edge 159.0.4402.72
+360 600 {
+  minWidth: 44,
+  minHeight: 44,
+  nextBottom: 98,
+  gridBottom: 493,
+  overflow: 0,
+  clipped: 0
+}
+400 600 {
+  minWidth: 44,
+  minHeight: 44,
+  nextBottom: 98,
+  gridBottom: 493,
+  overflow: 0,
+  clipped: 0
+}
+980 840 {
+  minWidth: 44,
+  minHeight: 44,
+  nextBottom: 148,
+  gridBottom: 549,
+  overflow: 0,
+  clipped: 0
+}
+360 320 {
+  minWidth: 44,
+  minHeight: 44,
+  nextBottom: 98,
+  gridBottom: 493,
+  overflow: 0,
+  clipped: 0
+}
+360 600 {
+  minWidth: 44,
+  minHeight: 44,
+  nextBottom: 98,
+  gridBottom: 497,
+  overflow: 0,
+  clipped: 0
+}
+PASS TC-06/32 layout, forced colors, focus and keyboard
+PASS TC-05 past read-only, custom cycle and navigation callbacks
+PASS TC-07 serial click, authoritative responses, rollback and conflict reread
+PASS TC-07/28 reversed reads, unknown, stale and wrong dataset, explicit stable recovery
+PASS TC-16 month and year routes, filled and invalid targets, zero edits
+PASS TC-13/16 nextCheckinAt vs check, complete window and reopened gap
+PASS TC-06/07 Beijing midnight, timeout and late success, no page errors
+
+T-36
+Edge 159.0.4402.72
+PASS TC-01/05/07/09/22/32 defaults, past, keyboard, rapid mouse, focus and 360px
+PASS TC-01/02/03/05/09 custom edits, sorting, validation, zero times, IN_USE, delete, refresh
+PASS TC-06/13/16 five-day coverage, month/year boundaries and read-only navigation
+PASS TC-06/32 six rows, 360/400 CSS px, desktop
+PASS TC-07 simulated write rollback and draft retry
+PASS TC-04/06/22 midnight and historical shift version
+PASS TC-03 historical reference preserved after archive
+PASS no unexpected requests, console or page errors

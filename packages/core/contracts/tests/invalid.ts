@@ -26,7 +26,7 @@ export const incomplete: ReceiptMessage = withoutRevision;
 // @ts-expect-error TS2322 popup
 export const systemBinding: NotificationRecord = { ...system, popup: first.popup };
 // @ts-expect-error TS2322 calledAt
-export const earlyCall: NotificationRecord = { ...missing, calledAt: noGap.dueAt };
+export const earlyCall: Extract<NotificationRecord, { state: "claimed" }> = { ...missing, calledAt: noGap.dueAt };
 // @ts-expect-error TS2353 records
 export const leaked: TransferFile = { ...file, records: [] };
 // @ts-expect-error TS2540 revision

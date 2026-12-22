@@ -54,3 +54,35 @@ for (const { line, code, field } of expected) {
     assert.ok(error.text.includes(field) || error.token === field, error.text);
   });
 }
+
+// Repair only the targeted field. A second, unrelated error must still fail
+// even if its diagnostic happens to mention the expected field.
+test("each negative fixture compiles after its single targeted correction", () => {
+  const repairs = [
+    ["nextAt: null }", "nextAt: null, nextCheckinAt: null }"],
+    ["nextCheckinAt: null }", "nextCheckinAt: null, nextAt: null }"],
+    ['channel: "popup"', 'channel: "popup", popup: first.popup'],
+    ["missingCount: 2", "missingCount: 0"],
+    ['channel: "popup"', 'channel: "system"'],
+    [", claimRevision: 5", ""],
+    ["= withoutRevision", "= { ...withoutRevision, claimRevision }"],
+    [", popup: first.popup", ""],
+    [", calledAt: noGap.dueAt", ""],
+    [", records: []", ""],
+    ["plan.revision = 13", "void plan.revision"],
+    ["document.title", '"title"'],
+    ['"WRITE_UNKNOWN"', '"UNKNOWN"'],
+    ['"unknown"', '"WRITE_UNKNOWN"'],
+    ["sessionId: 42", 'sessionId: "s1"'],
+    ["missingCount: 2", "missingCount: 0"],
+    ['channel: "popup"', 'channel: "system"'],
+  ];
+  assert.equal(repairs.length, expected.length);
+  const corrected = [...lines];
+  for (const [index, { line }] of expected.entries()) {
+    const [before, after] = repairs[index];
+    assert.ok(corrected[line - 1].includes(before), "invalid.ts:" + line);
+    corrected[line - 1] = corrected[line - 1].replace(before, after);
+  }
+  assert.deepEqual(diagnostics(corrected.join("\n").replaceAll("@ts-expect-error", "check-diagnostic")), []);
+});

@@ -1,17 +1,46 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
+import { join, posix, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import ts from "typescript";
 
 const dist = new URL("../dist/", import.meta.url);
 const read = path => readFile(new URL(path, dist), "utf8");
 
-test("core emits only portable declarations, without fixtures or ambient platform types", async () => {
-  const files = ["index.d.ts", "messages.d.ts", "model.d.ts", "reminders.d.ts"];
-  assert.deepEqual((await readdir(new URL("core/", dist))).sort(), files);
+test("core emits portable JS and declarations only, with no fixtures or platform imports", async () => {
+  const modules = [
+    "contracts/index", "contracts/messages", "contracts/model", "contracts/reminders",
+    "index", "calendar/date/index", "calendar/roster/index", "reminders/index",
+    "transfer/index", "transfer/json",
+  ];
+  const files = modules.flatMap(name => [name + ".js", name + ".d.ts"]);
+  const entries = await readdir(new URL("core/", dist), { recursive: true, withFileTypes: true });
+  const actual = entries.filter(entry => !entry.isDirectory()).map(entry =>
+    relative(fileURLToPath(new URL("core/", dist)), join(entry.parentPath, entry.name)).split(sep).join("/"));
+  assert.deepEqual(actual.sort(), files.sort());
   for (const file of files) {
-    const declaration = await read("core/" + file);
-    assert.doesNotMatch(declaration, /\b(?:any|Window|Document|chrome|browser|NodeJS)\b/);
+    const source = await read("core/" + file);
+    assert.doesNotMatch(source, /\b(?:any|Window|Document|chrome|browser|NodeJS|process|document|window|fetch|require)\b/);
+    assert.doesNotMatch(source, /Date\.now\(|new Date\(\s*\)|\bimport\s*\(/);
+    for (const { fileName } of ts.preProcessFile(source).importedFiles) {
+      assert.match(fileName, /^\.\.?\//);
+      const target = posix.join(posix.dirname(file), fileName);
+      assert.ok(files.includes(target));
+      if (file.startsWith("calendar/roster/") || file.startsWith("reminders/")) {
+        assert.match(target, /^(?:contracts|calendar\/date)\//);
+      }
+      if (file.startsWith("calendar/date/")) assert.match(target, /^contracts\//);
+      if (file.startsWith("transfer/")) assert.match(target, /^(?:contracts|calendar\/date|transfer)\//);
+    }
+  }
+  const core = await import(new URL("core/index.js", dist));
+  for (const name of ["beijingDay", "editRoster", "projectPlan", "computeReminders", "recheck"]) {
+    assert.equal(typeof core[name], "function", name);
+  }
+  const transfer = await import(new URL("core/transfer/index.js", dist));
+  for (const name of ["encodeTransfer", "decodeTransfer", "previewImport", "matchesPreviewBase"]) {
+    assert.equal(typeof transfer[name], "function", name);
   }
 });
 

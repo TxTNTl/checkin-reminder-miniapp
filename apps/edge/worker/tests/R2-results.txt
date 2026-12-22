@@ -1,0 +1,123 @@
+DEF-1701 返修前 · PM popup-check.mjs · 两个独立配置
+{"events":[{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"first","result":"UNTRUSTED","revision":null},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"later","result":"UNTRUSTED","revision":null},"url":"index.html","frame":null,"doc":false,"tab":false}],"external":0,"contexts":[["BACKGROUND",-1,false],["POPUP",0,true],["TAB",0,true]]}
+{"events":[{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"first","result":"UNTRUSTED","revision":null},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"later","result":"UNTRUSTED","revision":null},"url":"index.html","frame":null,"doc":false,"tab":false}],"external":0,"contexts":[["BACKGROUND",-1,false],["TAB",0,true],["POPUP",0,true]]}
+DEF-1701 返修后 · PM popup-check.mjs · 两个独立配置
+{"events":[{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":null,"doc":false,"tab":false}],"external":0,"contexts":[["BACKGROUND",-1,false],["TAB",0,true],["POPUP",0,true]]}
+{"events":[{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":0,"doc":true,"tab":true},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"first","result":"READY","revision":0},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"op":"view"},"url":"index.html","frame":null,"doc":false,"tab":false},{"msg":{"pm":"later","result":"READY","revision":0},"url":"index.html","frame":null,"doc":false,"tab":false}],"external":0,"contexts":[["BACKGROUND",-1,false],["TAB",0,true],["POPUP",0,true]]}
+双入口、定位及拒绝用例 · tests/entries.mjs
+Edge 159.0.4402.72 profile 1 toolbar {
+  first: 'READY',
+  later: 'READY',
+  revision: 2,
+  asOf: 1938034800000,
+  writes: [ 'APPLIED', 'APPLIED', 1938034800000, 1938034800000 ],
+  child: { readCode: 'UNTRUSTED', writeCode: 'UNTRUSTED' },
+  ambiguous: 'UNTRUSTED',
+  shift: 'day',
+  sound: false,
+  hasTab: false,
+  hasId: false
+} reopen {
+  first: 'READY',
+  later: 'READY',
+  revision: 4,
+  asOf: 1938034800000,
+  shift: 'late',
+  sound: true,
+  hasTab: false,
+  hasId: false
+}
+PASS two entries, frames, bad routes, same-day typed navigation, unchanged snapshot
+Edge 159.0.4402.72 profile 2 toolbar {
+  first: 'READY',
+  later: 'READY',
+  revision: 2,
+  asOf: 1938034800000,
+  writes: [ 'APPLIED', 'APPLIED', 1938034800000, 1938034800000 ],
+  child: { readCode: 'UNTRUSTED', writeCode: 'UNTRUSTED' },
+  ambiguous: 'UNTRUSTED',
+  shift: 'day',
+  sound: false,
+  hasTab: false,
+  hasId: false
+} reopen {
+  first: 'READY',
+  later: 'READY',
+  revision: 4,
+  asOf: 1938034800000,
+  shift: 'late',
+  sound: true,
+  hasTab: false,
+  hasId: false
+}
+PASS two entries, frames, bad routes, same-day typed navigation, unchanged snapshot
+原生闹钟、回执和弹窗回归 · tests/browser.mjs
+Edge 159.0.4402.72
+PASS 60s persistent, 3 visible times and no replay
+QA-06 write blocked reads 8
+QA-06 delay blocked reads 8
+PASS 12 receipt faults + 2 controlled interleavings
+Native alarm registrations 65
+PASS 6 switch edges with real IndexedDB
+PASS IndexedDB, source, single window, reload, preview, native, routing, no HTTP(S)
+T06-R2-02 超窗替身 · PM pm-alarm.mjs
+LIMIT: silent overwrite after both guards, callback 08:15 instead of 08:03
+after stale 0 undefined true
+✔ T06-R2-02 old 08:15, new 08:03, silent after guards (341.645708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.793125
+根回归
+ℹ tests 20
+ℹ pass 20
+ℹ fail 0
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+ℹ tests 43
+ℹ pass 43
+ℹ fail 0
+ℹ tests 43
+ℹ pass 43
+ℹ fail 0
+ℹ tests 43
+ℹ pass 43
+ℹ fail 0
+存储快照
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.607292
+Shanghai
+LIMIT: silent overwrite after both guards, callback 08:05 instead of 08:03
+LIMIT: silent overwrite after both guards, callback 08:15 instead of 08:03
+✔ DEF-1701 transport metadata, duplicate contexts and queued toolbar replacement (0.647458ms)
+✔ DEF-1702 view clock is the projection clock on read, commit and no-op (1.472375ms)
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0
+Los_Angeles
+LIMIT: silent overwrite after both guards, callback 08:05 instead of 08:03
+LIMIT: silent overwrite after both guards, callback 08:15 instead of 08:03
+✔ DEF-1701 transport metadata, duplicate contexts and queued toolbar replacement (1.022792ms)
+✔ DEF-1702 view clock is the projection clock on read, commit and no-op (2.746375ms)
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0
+Tokyo
+LIMIT: silent overwrite after both guards, callback 08:05 instead of 08:03
+LIMIT: silent overwrite after both guards, callback 08:15 instead of 08:03
+✔ DEF-1701 transport metadata, duplicate contexts and queued toolbar replacement (1.11325ms)
+✔ DEF-1702 view clock is the projection clock on read, commit and no-op (2.676083ms)
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0

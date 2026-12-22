@@ -1,0 +1,8 @@
+4945e0c24770b534696487ad6c1d9a903467fa3ee65d28a2bbef9af06a142c54  apps/edge/store/README.md
+109688b20ea782d1f3ac01207549dcecacf568986173c5da79c098f981a63f8e  apps/edge/store/fields.ts
+206ef00f013be808df8707e942dabcd3735aa889084be084695b4f09c45dea07  apps/edge/store/index.ts
+65139698df67faed1388a0ffe53f97139ae1ec6e66a5b7ce3dc15e6ce6aa80d4  apps/edge/store/ledger.ts
+63d3c39b3a5717206ce8dd2fa5264c7c12f9548ccb6c597e1641dfbf8d67b556  apps/edge/store/snapshot.ts
+58a8c6b4a6e6f6c0255f6674281214d4d717f945c81dd2df33cbb116518237dd  apps/edge/store/tsconfig.json
+e3cb2050c55b0cfcb13a0f3e82946424181bc0ea5b9535561755a93124b7d982  apps/edge/store/tests/browser.mjs
+e078f1c861de5958b87b4645e855213697f4bfc3f12f30acbdc4fa274e9e37de  apps/edge/store/tests/snapshot.test.mjs

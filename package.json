@@ -10,7 +10,8 @@
     "build": "npm run build:core && npm run build:edge",
     "test:types": "node --test packages/core/contracts/tests/types.test.mjs",
     "check:build": "node --test scripts/check-build.mjs",
-    "test": "npm run test:types && npm run build && npm run check:build"
+    "test:core": "node scripts/test-core.mjs",
+    "test": "npm run test:types && npm run build && npm run check:build && npm run test:core"
   },
   "devDependencies": {
     "typescript": "5.9.3"

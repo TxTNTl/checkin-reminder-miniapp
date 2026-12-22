@@ -1,0 +1,72 @@
+.shifts header { margin-bottom: 18px; }
+.shifts header .icon-only { margin-left: -8px; }
+.shifts .hint, .shifts .impact { color: var(--muted); font-size: 13px; }
+.shifts .primary, .shifts .secondary { min-height: 44px; padding: 0 15px; }
+.shifts .primary { background: var(--green); color: white; }
+.shifts .primary:hover { background: #0a503f; }
+.shifts .secondary { border: 1px solid #d5dfda; }
+.shifts header .primary { min-height: 44px; padding: 0 12px; }
+.shifts .shift-list { margin-top: 14px; }
+.shifts .shift-row {
+  display: flex; width: 100%; text-align: left; gap: 12px; padding: 16px 11px;
+  border: 1px solid var(--line); border-radius: 15px; margin-bottom: 10px;
+}
+.shifts .shift-row .badge { width: 42px; height: 42px; border-radius: 12px; flex: none; font-size: 16px; }
+.shifts .shift-row .icon { color: #59756a; width: 16px; }
+.shifts .row-text { display: grid; flex: 1; gap: 3px; overflow-wrap: anywhere; }
+.shifts .row-text strong { font-size: 16px; font-weight: 600; }
+.shifts .row-text .time-list { color: var(--muted); }
+.shifts .fields { display: grid; grid-template-columns: 1.8fr 1fr; gap: 14px; }
+.shifts .fields label, .shifts legend, .shifts .time-head h3 { font-weight: 600; font-size: 14px; }
+.shifts .fields label { display: grid; gap: 7px; }
+.shifts input[type=text], .shifts input[type=time] {
+  background: #fafcfb; border: 1px solid #cddad4; border-radius: 9px;
+  padding: 0 10px; height: 44px; width: 100%; font-weight: 450; font-size: 15px;
+}
+.shifts input[aria-invalid=true] { border-color: #b2422d; }
+.shifts .palette { margin: 20px 0; border: 0; padding: 0; display: flex; gap: 6px; justify-content: space-between; }
+.shifts .palette legend { padding: 0; margin-bottom: 9px; }
+.shifts .palette label { position: relative; display: grid; place-items: center; min-width: 44px; grid-template-rows: 44px auto; font-size: 12px; color: var(--muted); }
+.shifts .palette input {
+  appearance: none; cursor: pointer; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--swatch); margin: 2px;
+}
+.shifts .palette input:checked { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--swatch); }
+.shifts .palette .icon { display: none; position: absolute; top: 13px; color: white; stroke-width: 2.6; pointer-events: none; }
+.shifts .palette :checked + .icon { display: block; }
+.shifts .time-area { border-top: 1px solid var(--line); padding-top: 12px; }
+.shifts .time-head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.shifts .time-head small { color: var(--muted); }
+.shifts .text-btn { color: var(--green); font-size: 13px; padding: 0 4px; }
+.shifts .time-head button { margin-left: auto; }
+.shifts .time-rows { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(168px,100%),1fr)); gap: 9px; }
+.shifts .time-row { display: flex; align-items: center; }
+.shifts .time-row input { flex: 1; }
+.shifts .time-row button { color: #62736d; }
+.shifts .impact { padding: 12px; background: #eef7f2; border-radius: 10px; margin-top: 18px; color: #285f50; }
+.shifts .actions { display: grid; grid-template-columns: 1fr 1.65fr; gap: 10px; margin: 22px 0 6px; }
+.shifts .error:not(:empty) { margin-top: 12px; color: #9b2f1c; }
+.shifts .deletion { text-align: center; margin-top: 14px; }
+.shifts .danger { color: #b13929; }
+.shifts .danger:hover { background: #fff0ed; }
+
+.shifts button { min-height: 44px; }
+.shifts .icon-only { width: 44px; flex: none; }
+.shifts button:disabled { cursor: default; opacity: .6; }
+.shifts .shift-status:not(:empty) {
+  background: var(--pale); color: var(--green); padding: 10px 12px;
+  border-radius: 10px; margin-bottom: 12px; font-weight: 550;
+}
+.shifts form .shift-status:not(:empty) { margin: 16px 0 0; }
+.shifts .impact p { margin-top: 5px; }
+.shifts .error, .shifts .text-btn { overflow-wrap: anywhere; }
+.shifts .error .text-btn, .shifts .impact .text-btn { display: flex; padding-left: 0; text-align: left; }
+.shifts .error:focus { outline-offset: 4px; }
+.shifts .shift-history summary { cursor: pointer; line-height: 44px; }
+.shifts .shift-history button { width: 100%; justify-content: start; text-align: left; }
+.shifts .deletion p { margin-bottom: 6px; }
+.shifts .deletion button + button { margin-left: 8px; }
+@media (forced-colors: active) {
+  .shifts .palette input { appearance: auto; }
+  .shifts .palette .icon { display: none; }
+}

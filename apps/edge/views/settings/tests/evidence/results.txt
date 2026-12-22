@@ -1,0 +1,11 @@
+2026-12-21T14:08:00.684Z Edge 159.0.4402.72 offline / America/Los_Angeles
+PASS TC-20/39/40 offline defaults, independent switches, remount, explicit previews only
+PASS TC-17 denied, unknown, explicit recovery, back, no automatic preview or repeated grant request
+PASS TC-20/39 six rapid switches, one in flight, exact whitelist, base revisions 7..12
+PASS TC-20 rollback, read-only recheck, conflict auto-read without replay, in-flight warning
+PASS TC-20 unknown freezes draft and discards pending writes, disconnect, stale reply, stable recovery
+PASS TC-20 UNCHANGED, simulated 8s timeout, ignored late reply, no default settings on corrupt read
+PASS TC-39 T-10 occupied simultaneous keys stay processed after mode switch
+PASS TC-15 actual UI patches + injected commit + T-10, 20:00 -1/0/+1/+60000 ms
+PASS TC-40/41/42 busy window, failed and unknown preview, no change to view, warning and sound diagnostics
+PASS TC-32 360/400px, 44px targets, Tab, Space, Enter, arrows, forced colors. No page errors or unexpected requests.

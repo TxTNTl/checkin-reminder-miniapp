@@ -1,10 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "rootDir": "./contracts",
+    "rootDir": ".",
     "outDir": "../../dist/core",
-    "declaration": true,
-    "emitDeclarationOnly": true
+    "declaration": true
   },
-  "include": ["contracts/*.ts"]
+  "include": ["index.ts", "contracts/*.ts", "calendar/**/*.ts", "reminders/**/*.ts", "transfer/*.ts"],
+  "exclude": ["**/tests/**", "**/*.test.ts"]
 }

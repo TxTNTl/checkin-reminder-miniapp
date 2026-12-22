@@ -1,6 +1,6 @@
 # 产品需求 · 打卡提醒助手
 
-规划基线 v0.2 · 2026-12-20 补充 R4、R5 边界 · 正式功能待开发。本文拥有需求编号和业务规则。变更保留编号，废弃时标注替代项。交互看[界面](../design/UI_UX.md)，技术限制看[平台证据](../architecture/PLATFORM_LIMITATIONS.md)，完整验收看[测试计划](../testing/TEST_PLAN.md)。
+规划基线 v0.2 · 2026-12-20 补充 R4、R5 边界 · [核心规则已验收](../management/reviews/CORE.md)，正式端内功能待接入。本文拥有需求编号和业务规则。变更保留编号，废弃时标注替代项。交互看[界面](../design/UI_UX.md)，技术限制看[平台证据](../architecture/PLATFORM_LIMITATIONS.md)，完整验收看[测试计划](../testing/TEST_PLAN.md)。
 
 ## 问题和目标
 

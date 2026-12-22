@@ -1,6 +1,6 @@
 # Agent 工作入口
 
-打卡提醒助手为个人轮班用户提供月历与提醒，首版供本人和少量朋友使用，主线为 Windows、macOS 上的 Edge 扩展。新增费用必须为零，不开云、不注册微信、不做自动同步。微信与后端冻结。**当前是 Phase 2 工程与规则阶段**（[ADR-20、21](docs/management/DECISIONS.md#phase2)，G1 未放行），已有[调度原型](poc/edge/README.md)和[提醒方式实验](poc/edge-alert/README.md)，正式业务尚未实现。只有收到后续明确开发任务才开始对应实现。新会话不依赖旧聊天。
+打卡提醒助手为个人轮班用户提供月历与提醒，首版供本人和少量朋友使用，主线为 Windows、macOS 上的 Edge 扩展。新增费用必须为零，不开云、不注册微信、不做自动同步。微信与后端冻结。**纯规则、内存月历、文件规则与本地存储已签收，macOS 单系统 G1 有条件通过**（[ADR-29、30](docs/management/DECISIONS.md#mac-g1)），已有[调度原型](poc/edge/README.md)和[提醒方式实验](poc/edge-alert/README.md)，核心可计算，正式扩展入口尚未接入存储或外发。只有收到后续明确开发任务才开始对应实现。新会话不依赖旧聊天。
 
 ## 先读再领
 
@@ -26,5 +26,5 @@
 
 - 只改已分配路径，禁改他人改动和公共台账。分支、Worktree、目录锁、接口提案、版本迁移、评审按[协作手册](docs/agents/WORKFLOW.md)执行。公共契约先评审，再由唯一维护者改动并通知消费者。
 - 行为变化同步提出权威文档与用例变更，未获文件所有权时将建议交给负责人。每次交付列需求、实际改动、已跑及未跑测试、平台限制、风险、回退和下一步。不能以模拟替代实测，不能自行标 DONE。
-- 未经明确授权不提交、推送、发布、购买、上传真实数据、外发消息、清理用户工作区或修改系统策略。[T-33～35 已按原型范围签收](docs/management/ROADMAP.md#def-3405)。冻结 v0.2.2 和专项脚本。T-29 同样只读。Windows 基线和四项恢复实测暂缓。macOS 只签收清醒调用基线，不推断用户看见。
-- [T-07 已签收](docs/management/reviews/T07.md)。当前按 [ADR-25](docs/management/DECISIONS.md#core-batch) 由原 Core 负责人独占 [T-08～10 及最小构建接入](docs/agents/PROMPTS.md#core-batch)。按 [v1.0.0 冻结记录](docs/management/reviews/T06_FREEZE.md)核对三份契约，原稿标题保留 draft.2。沿用含未提交成果的工作树。T-08 日期自验通过后可连续完成 T-09、10，交非作者 PM 集中复验。未获平台放行不启动 T-11 或发布。
+- 未经明确授权不提交、推送、发布、购买、上传真实数据、外发消息、清理用户工作区或修改系统策略。[T-33～35 已按原型范围签收](docs/management/ROADMAP.md#def-3405)。冻结 v0.2.2 和专项脚本。T-29 同样只读。Windows 基线继续暂缓。macOS 已补四项，限设备清醒、保留目标配置窗口、通知允许且无专注抑制。关窗、退出及休眠均可能延迟。受理不保证看到。
+- [T-08～10 已签收](docs/management/reviews/CORE.md)。[T-36 与 T-30 已签收](docs/management/reviews/LOCAL.md)，写锁已释放。[T-03 限定签收](docs/management/ROADMAP.md#mac-next)。核对未提交工作树输入，隔离构建。契约仍以 [v1.0.0 登记](docs/management/reviews/T06_FREEZE.md)为准，原稿标题保留 draft.2。目标 v0.3.0 内部候选版。[T-11 已签收](docs/management/reviews/T11_R2.md)。[三视图已签收](docs/management/reviews/EDGE_R1.md)，按 [ADR-33](docs/management/DECISIONS.md#edge-batch) 仅 [T-17 定向返修](docs/agents/PROMPTS.md#worker-repair)，存储目录只读，只有 Worker 可接入。正式入口、manifest 与公共构建留给 T-24。Windows 暂缓，禁止宣称已发布。

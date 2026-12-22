@@ -1,0 +1,73 @@
+/* Load after the calendar base styles. */
+.settings { overflow-wrap: anywhere; }
+.settings header { padding: 6px 0; gap: 9px; }
+.settings button, .settings summary { min-height: 44px; }
+.settings .icon-only { width: 44px; margin-left: -8px; }
+.settings .st-note, .settings details, .settings .st-feedback, .settings .st-outcome,
+.settings .st-issues { font-size: 12px; font-weight: 400; color: var(--muted); }
+.settings .st-toggle {
+  justify-content: flex-start; text-align: left; width: 100%; gap: 9px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); border-radius: 0;
+}
+.settings .st-toggle:focus-visible { outline-offset: 1px; border-radius: 8px; }
+.settings .st-copy { flex: 1; display: grid; gap: 2px; }
+.settings .st-note span { display: block; }
+.settings strong, .settings legend { font-size: 15px; font-weight: 600; }
+.settings .st-tile {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 10px; color: var(--green); background: var(--pale);
+}
+.settings .st-toggle + .st-toggle .st-tile { color: #215fa5; background: #e0edff; }
+.settings .st-tile .icon { width: 20px; height: 20px; }
+.settings .st-track {
+  display: flex; padding: 3px; width: 42px; height: 24px;
+  border-radius: 14px; background: #768681;
+}
+.settings .st-track::before { content: ""; width: 18px; border-radius: 50%; background: white; }
+.settings .st-state { font-size: 12px; color: var(--muted); }
+.settings [aria-checked=true] .st-track { background: var(--green); justify-content: end; }
+.settings [aria-checked=true] .st-state { color: var(--green); }
+.settings :disabled { cursor: default; }
+.settings .st-toggle:disabled { color: var(--muted); background: none; }
+.settings .st-toggle:disabled .st-track { opacity: .55; }
+.settings .st-modes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  min-width: 0; border: 0; margin: 13px 0 0; padding: 0;
+}
+.settings legend { padding: 0; margin-bottom: 9px; }
+.settings .st-modes label {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; border-radius: 10px; border: 1px solid #cddad4; cursor: pointer;
+}
+.settings .st-modes input { accent-color: var(--green); width: 16px; height: 16px; margin: 0; }
+.settings .st-modes label:has(:checked) {
+  color: var(--green); border-color: var(--green); background: var(--pale); font-weight: 600;
+}
+.settings .st-modes label:has(:focus-visible) { outline: 3px solid #2674cd; outline-offset: 2px; }
+.settings .st-modes input:focus-visible { outline: none; }
+.settings .st-modes:disabled label { cursor: default; color: var(--muted); }
+.settings .st-modes + .st-toggle { margin-top: 5px; padding: 8px 0 4px; border-bottom: none; }
+.settings .st-feedback { min-height: 24px; padding: 3px 0; color: var(--green); }
+.settings .st-feedback.st-error, .settings .st-issues:not(:empty) {
+  color: #8d321c; background: #fff1e9; padding: 9px 12px; border-radius: 10px; margin-top: 8px;
+}
+.settings .st-reload { color: var(--green); text-decoration: underline; }
+.settings [hidden] { display: none; }
+.settings .st-status { padding: 0 13px 11px; background: var(--pale); border-radius: 14px; color: #134f43; }
+.settings .st-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.settings .st-status .st-note { color: inherit; }
+.settings .st-status strong { font-size: 14px; }
+.settings .st-inspect { font-size: 13px; margin-right: -6px; text-decoration: underline; text-underline-offset: 3px; }
+.settings .st-warn { background: #fff3dd; color: #784609; }
+.settings .st-test { background: var(--green); color: white; width: 100%; margin: 12px 0; }
+.settings .st-test:hover { background: #0a503f; }
+.settings .st-test:disabled { background: #edf1ef; color: #596e68; }
+.settings .st-outcome:not(:empty) { margin: -2px 0 10px; color: var(--green); }
+.settings summary { cursor: pointer; color: var(--green); font-weight: 600; line-height: 44px; font-size: 13px; }
+.settings details p { margin: 0 0 8px; }
+@media (forced-colors: active) {
+  .settings .st-track { border: 1px solid ButtonText; }
+  .settings .st-track::before { background: ButtonText; }
+}
+.settings .st-issues { white-space: pre-line; }
+.settings .st-limits { text-wrap: pretty; }
