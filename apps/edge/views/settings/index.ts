@@ -3,7 +3,7 @@ import { bounded, SettingsSession } from "./session.js";
 import type { Permission, PreviewResult, SettingsPorts, SettingsView } from "./session.js";
 export type { Permission, PreviewResult, SettingsPorts, SettingsView } from "./session.js";
 
-const permissionHelp = "请检查 Edge 扩展的通知权限，在 macOS「系统设置 → 通知」中允许 Microsoft Edge，并检查专注模式。恢复后只提醒未来事件。";
+const permissionHelp = "请检查 Edge 扩展的通知权限，在 Windows「设置 → 系统 → 通知」或 macOS「系统设置 → 通知」中允许 Microsoft Edge，并检查勿扰或专注模式。恢复后只提醒未来事件。";
 const popupHelp = "可切回系统通知，仅影响后续打卡。";
 const previewText: Record<PreviewResult, string> = {
   accepted: "测试请求已受理，不保证实际看到或听到。",
@@ -118,7 +118,7 @@ export function mountSettings(root: HTMLElement, ports: SettingsPorts) {
   const outcome = el("p", "st-outcome");
   outcome.setAttribute("role", "status");
   const limits = el("p", "st-note st-limits",
-    "macOS 上请保持设备清醒，保留当前配置的 Edge 窗口。关掉最后一个窗口、退出 Edge 或休眠可能延迟提醒。");
+    "请保持设备清醒，保留当前配置的 Edge 窗口，并允许通知、关闭勿扰或专注模式。关窗、退出或休眠可能延迟或错过提醒。Windows 后台可靠性仍在验证。");
   const help = el("details");
   help.append(el("summary", "", "没有收到提醒？"),
     el("p", "", permissionHelp),

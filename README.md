@@ -2,7 +2,7 @@
 
 仓库名为 checkin-reminder-miniapp。首版供本人和少量朋友独立使用，新增服务费用必须为 0 元。目标是在一张月历里安排不同工作日，让每个时间点都按北京时间提醒。只提醒，不执行打卡。
 
-**[离线月历与文件规则已验收](docs/management/reviews/LOCAL.md)。** 可预览排班、编辑班次、查看下一次打卡和未来五天的缺口。刷新或关闭后重置。月历暂不读写文件、保存数据或触发通知。以下为产品目标。
+**Edge v0.3.0 内部候选版，优先验证 Windows。** 已接入月历、班次、设置、本机持久化与提醒。Windows 后台可靠性尚未放行，请保留备用提醒。[实测范围和风险](docs/management/reviews/T24_WIN.md)。
 
 ## 产品与技术方向
 
@@ -23,26 +23,23 @@
 | [docs/agents](docs/agents/WORKFLOW.md) | 角色、分支隔离、接口变更和[可复制提示词](docs/agents/PROMPTS.md) |
 | [docs/testing](docs/testing/TEST_PLAN.md) | 需求关联用例、实机矩阵、受限与放行标准 |
 
-## 现在从哪里开始
+## 本机安装
 
-**本机体验**　直接打开 `dist/roster-preview/index.html`。也可解压本机的 `dist/delivery/Checkin-Local-20261220.zip`，先读 START.txt，再用 Edge 打开 Calendar.html。独立的 extension 目录仅用于手动提醒实验，和月历没有数据联动。构建产物由 Git 忽略。仅体验月历无需安装扩展。
+1. 使用本地 `dist/delivery/Checkin-Edge-0.3.0.zip`，全部解压到固定位置。已有同名解压目录可直接使用。压缩包与目录均由 Git 忽略。只从源码构建时可直接加载 `dist/edge/`。
+2. 建议使用独立的 Edge 配置，停用其他提醒实验版本。打开 `edge://extensions/`，开启开发人员模式，点“加载解压缩的扩展”，选择直接包含 manifest.json 的目录。不要同时加载两份候选。扩展只申请闹钟和通知权限。
+3. 从工具栏打开月历，或点“在标签页打开”。先用虚构日期，点按切换白班、晚班、休息和未设置，等“已保存”再关闭。班次管理可编辑时间。重开核对排班和下一点。提醒设置中可选择醒目弹窗，按需关闭声音。默认系统通知，排班缺失每天北京时间 20:00 单独检查。
+4. 请保持设备清醒、目标配置留窗，允许系统通知并检查勿扰模式。系统受理不保证看到。打卡仅在北京当日迟到不超过 10 分钟时可补发。关窗、退出、休眠或重启可能错过。Windows [T-02 待测](docs/evidence/edge-windows.md)，[macOS 限定 G1](docs/management/ROADMAP.md#mac-next)仅覆盖当时的原型和条件。
 
-**两台电脑试用**　将同一 ZIP 复制到各自本机。Windows 右键选择“全部解压缩”，macOS 双击解压。把解压目录放在固定位置。已加载 v0.2.2 的设备沿用原目录，停用其他实验版本。首次加载在独立 Edge 配置打开 `edge://extensions/`，开启开发人员模式，选择“加载解压缩的扩展”，选中直接包含 manifest.json 的 extension 文件夹。详见[微软本地加载说明](https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/getting-started/extension-sideloading)。
+数据仅在此扩展和配置内。未接入导入导出或自动同步。升级请保持同一配置和目录，先验证可回退再更新。异常时停用并保留原目录、配置和本地数据，勿卸载、清库或用旧快照覆盖。卸载或更换目录可能导致排班丢失或无法读取。
 
-打开“打卡提醒助手 · 提醒方式实验”0.2.2，选择“醒目弹窗”，点“测试提醒效果”。关闭预览，选“打卡点”，按北京时间添加约 3 分钟后的虚构计划和下一分钟的第二点。检查“下次唤醒”，收起工具栏面板，保留该配置的浏览器窗口并保持清醒。第一条留窗，第二条应合并，点“知道了”仅结束展示。可在扩展管理页停用。两台电脑各自保存实验记录，不同步。
+## 工程验证
 
-**工程交接**　[macOS G1 限定放行](docs/management/ROADMAP.md#mac-next)。[T-11 本地存储已签收](docs/management/reviews/T11_R2.md)。[三视图已验收](docs/management/reviews/EDGE_R1.md)，[T-17 定向返修](docs/agents/PROMPTS.md#worker-repair)，正式入口留给 T-24。请按[台账](docs/management/TASKS.md)使用独立副本运行下列命令，保留未提交输入。
-
-在仓库根目录使用 Node.js 和 npm。已验证环境为 Node 24.24.0、npm 11.6.2，使用已有缓存安装。
+使用 Node 24.24.0、npm 11.6.2，在干净输出目录构建。Windows 可用 npm.cmd。本机若未配置 npm，可先在本仓 PowerShell 会话执行 `$env:Path = "$PWD\dist\tools;" + $env:Path` 使用已准备的本地工具，其他机器需自备 Node 和 npm。
 
 ```sh
-npm ci
+npm ci --ignore-scripts --no-audit --no-fund
 npm run typecheck
-npm run build
 npm test
-node poc/roster-preview/build.mjs
 ```
 
-本轮 `npm test` 在三个时区及公共检查中共通过 152 项次。最后一条命令单独生成[离线预览](poc/roster-preview/README.md)。可分别运行 `npm run build:core` 和 `npm run build:edge`。`dist/core/index.js` 提供可执行规则，构建后 `npm run test:core` 在三个时区复跑核心用例。`dist/edge/` 可在 Edge 开发人员模式加载，只显示工程状态页，尚无月历和提醒。
-
-[醒目弹窗 v0.2.2 与专项测试](docs/management/ROADMAP.md#def-3405)已在本地归档。[调度原型 v0.1.0](poc/edge/README.md)已通过 macOS 清醒调用基线。补证中关掉最后一个窗口可能推迟提醒，系统受理也不保证看到横幅。Windows 基线暂缓。仅 macOS 进入平台开发，目标 v0.3.0 内部候选版，尚未接入正式入口。
+npm test 含核心与 Edge 构建、权限与产物检查及三时区回归。浏览器独立测试步骤见 [T-24 记录](docs/management/reviews/T24_WIN.md)。[T-17 二轮已签收](docs/management/reviews/EDGE_R2.md)，[台账](docs/management/TASKS.md)保留未验项。v0.1.0、v0.2.2 及离线预览为独立实验，不迁移数据。

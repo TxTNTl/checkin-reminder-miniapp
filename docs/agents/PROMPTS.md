@@ -2,8 +2,12 @@
 
 用于下一阶段。替换尖括号内容，默认不允许购买、外发、提交、推送或发布。任务中的真实试发和云资源操作须另有明确授权。状态只由 PM 改。每段可单独使用，路径相对仓库根。
 
+## 当前任务 · Windows 候选复验
+
+按[台账](../management/TASKS.md)、[二轮签收](../management/reviews/EDGE_R2.md)及[候选交接](../management/reviews/T24_WIN.md)检查 797d182 加工作树差异。独立验证实际解压包和剩余 T-24 项，保留虚构数据与独立配置。按[T-02](../evidence/edge-windows.md)另采只读 T-29，禁止混入候选样本。未获明确授权不发系统测试通知、不操作用户会话、系统休眠、重启或策略。macOS 保留原证据。仅向 PM 报告差异与阻塞，不提交推送。
+
 <a id="worker-repair"></a>
-## 当前任务 · T-17 定向返修
+## 历史任务 · T-17 定向返修（已签收）
 
 ```text
 你是原 Edge-17 后台负责人。按 ADR-33 直接返修 T-17。读 AGENTS.md 必读文件、docs/management/reviews/EDGE_R1.md 全文、通知协议及本页 edge-parallel 隔离步骤。先核对 Git 和 EDGE_R1_INPUTS.sha256，按 EDGE_R1.md 末节验证并使用本机 121 项首轮输入包，或在独立的 58 项副本叠加本批 68 项，按路径覆盖。禁止从 HEAD 单独构建。仅写 apps/edge/worker/ 内涉及的实现、说明和测试。其他三视图、存储、契约、正式入口、manifest、公共构建与台账只读。

@@ -1,26 +1,16 @@
-body {
-  margin: 0;
-  color: #193841;
-  background: #f5faf9;
-  font: 14px/1.6 system-ui, sans-serif;
+body.toolbar { width: 400px; }
+footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 18px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12px;
 }
-
-main {
-  box-sizing: border-box;
-  width: 340px;
-  margin: auto;
-  padding: 24px;
+footer a { padding: 5px; color: var(--green); font-weight: 600; }
+body:not(.toolbar) footer { justify-content: center; }
+body:not(.toolbar) footer a { display: none; }
+#notice:not(:empty) {
+  padding: 8px 16px; color: #84371d; background: #fff1e7;
+  font-size: 13px; border-radius: 10px;
 }
-
-small {
-  color: #11685b;
-  font-weight: 600;
+@media (max-width: 370px) {
+  .calendar .brand, .calendar .manage .icon { display: none; }
 }
-
-h1 {
-  margin: 4px 0 12px;
-  font-size: 22px;
-}
-
-p { margin: 6px 0 0; }
-#status { color: #11685b; }
